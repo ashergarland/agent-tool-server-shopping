@@ -15,6 +15,9 @@ HTTP/OpenAPI, using the same typed tool registry for every transport.
 | `shopping_compare_offers`        | Rank a product's offers by price, rating, or known delivered subtotal |
 | `shopping_find_similar_products` | List provider-supplied related/similar products for one product       |
 
+See the [capability specification](docs/capability-specification.md) for observed behavior,
+examples, evidence gaps, and decisions awaiting owner review.
+
 All five tools are `read`-only: they never mutate state and never write to SerpApi. Every
 response includes an `attribution` block (`provider`, `sourceUrl`, `retrievedAt`) so callers know
 where data came from and how fresh it is.
@@ -178,11 +181,15 @@ application starts before its Key Vault secrets exist.
 ## Metadata
 
 - `server.json` is the MCP registry metadata for this server.
-- `examples/central-registry-entry.json` demonstrates the family registry entry.
+- `examples/central-registry-entry.json` is a locally validated metadata example, not a direct
+  submission to the separate
+  [source catalog](https://github.com/ashergarland/agent-tool-server-registry/blob/6fa7d51c1b4186688255905ac7ad3f08c0f377fa/CONTRIBUTING.md).
 - `npm run metadata:validate` validates both local examples.
 
-Check the current upstream registry schema before publishing because external registry contracts
-can evolve.
+The source catalog uses a handwritten `catalog.json` and its own offline `npm run verify`; it
+does not require per-server entries or catalog generation. It is distinct from the Platform
+Capability Registry. Check the relevant upstream contract before any submission or publication,
+because external registry contracts can evolve.
 
 ## Testing
 
